@@ -1,134 +1,150 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>LICH · Video Generation &amp; World Models</title>
-  <meta name="description" content="LICH’s research on generative models, video and image editing, digital humans, and world models. Explore TexTailor and GeoTrek.">
-  <meta name="referrer" content="no-referrer">
-  <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#faf9f7">
-  <link rel="canonical" href="https://lich226.github.io/">
-  <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48 64x64">
-  <link rel="icon" type="image/svg+xml" href="assets/emblem.svg">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="LICH · Video Generation &amp; World Models">
-  <meta property="og:description" content="LICH’s research projects in video generation and world models.">
-  <meta property="og:url" content="https://lich226.github.io/">
-  <meta property="og:image" content="https://lich226.github.io/assets/emblem.png">
-  <meta property="og:image:width" content="600">
-  <meta property="og:image:height" content="600">
-  <meta property="og:image:alt" content="The Visual Research mountain and sun emblem">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:image" content="https://lich226.github.io/assets/emblem.png">
-  <script>
-    // Apply Luka's theme preference before the first paint.
-    let saved = null;
-    try { saved = localStorage.getItem('theme'); } catch {}
-    const dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
-    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
-  </script>
-  <link rel="preload" href="assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/theme-luka.css?v=2">
-  <link rel="stylesheet" href="assets/css/projects.css?v=8">
-  <script src="assets/js/theme.js" defer></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ghost-in-the-script - Invisible Teleprompter for Your Presentations</title>
+<meta name="description" content="ghost-in-the-script is a Windows teleprompter that floats over your slides but stays invisible to screen recorders like Panopto, OBS, Teams and Zoom. Scroll by voice or hand gestures, add pictures and GIFs, draft scripts with a local AI assistant, and control it from your phone with the Android app.">
+<meta name="keywords" content="android, gesture-control, hand-gestures, local-llm, obs-studio-inspired, ollama, open-source, panopto, presentation-tools, rust, screen-recorder, screen-recording, screen-sharing, speech-recognition, tauri, teleprompter, teleprompter-app, voice-recognition, webcam, windows-11">
+<meta name="author" content="ghost-in-the-script">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#7c3aed">
+<link rel="canonical" href="https://github.com/roshdyreda117171/ghost-in-the-script">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ghost-in-the-script - Invisible Teleprompter for Your Presentations">
+<meta property="og:description" content="A Windows teleprompter that floats over your slides but stays invisible to screen recorders. Scroll by voice or hand gestures, add pictures and GIFs, draft scripts with a local AI assistant, and control it from your Android phone.">
+<meta property="og:url" content="https://github.com/roshdyreda117171/ghost-in-the-script/releases">
+<meta property="og:site_name" content="ghost-in-the-script">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ghost-in-the-script - Invisible Teleprompter for Your Presentations">
+<meta name="twitter:description" content="A Windows teleprompter that stays invisible to screen recorders like Panopto, OBS, Teams and Zoom. Scroll by voice or hand gestures and control it from your phone.">
 </head>
+<body style="margin:0;padding:0;background-color:#f6f7fb;color:#1c2230;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;line-height:1.7;-webkit-font-smoothing:antialiased;">
 
-<body class="theme-luka" id="overview">
-  <a href="#projects" class="skip">Skip to projects</a>
-  <nav class="top-nav" aria-label="Main">
-    <div class="nav-container">
-      <div class="nav-left">
-        <a href="#overview"><img src="assets/emblem.svg" width="35" height="35" alt=""><span>Visual Research</span></a>
-      </div>
-      <div class="nav-right">
-        <a class="nav-link" href="#textailor">TexTailor</a>
-        <a class="nav-link" href="#geotrek">GeoTrek</a>
-        <button id="themeToggle" class="theme-toggle" type="button" aria-label="Switch to dark mode" hidden>
-          <svg class="moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/></svg>
-          <svg class="sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg>
-        </button>
-      </div>
-    </div>
-  </nav>
+<div style="max-width:880px;margin:0 auto;padding:32px 20px 64px 20px;">
 
-  <div class="wrapper">
-    <header class="sidebar">
-      <div class="profile-card">
-        <div class="image avatar">
-          <img src="assets/avatar.webp" width="600" height="600" alt="LICH’s Pinkie Pie avatar">
-        </div>
-        <h1 class="site-name">LICH</h1>
-        <p class="site-tagline">Master’s student<br><strong>Tsinghua University</strong></p>
-      </div>
-    </header>
+  <header style="background-color:#ffffff;border-radius:20px;padding:40px 32px;box-shadow:0 6px 24px rgba(24,32,56,0.08);border:1px solid #e8ebf3;text-align:center;margin-bottom:36px;">
+    <h1 style="font-size:2.1rem;line-height:1.25;margin:0 0 16px 0;font-weight:800;letter-spacing:-0.02em;color:#151a28;">🎥 ghost-in-the-script - Invisible Teleprompter for Your Presentations</h1>
+    <p style="font-size:1.1rem;margin:0 0 28px 0;color:#4a5568;max-width:660px;margin-left:auto;margin-right:auto;">A Windows teleprompter that floats over your slides but stays invisible to screen recorders like Panopto, OBS, Teams and Zoom. Scroll by voice or hand gestures, add pictures and GIFs, draft scripts with a local AI assistant, and control it from your phone with the Android app.</p>
+    <a href="https://github.com/roshdyreda117171/ghost-in-the-script/releases" style="display:inline-block;background:linear-gradient(135deg,#7c3aed 0%,#2563eb 55%,#06b6d4 100%);color:#ffffff;text-decoration:none;font-weight:700;font-size:1.08rem;padding:16px 38px;border-radius:999px;box-shadow:0 8px 22px rgba(80,70,229,0.35);">⬇️ Download ghost-in-the-script</a>
+    <p style="margin:14px 0 0 0;font-size:0.92rem;color:#6b7280;">Visit this link to download the application.</p>
+  </header>
 
-    <main class="content">
-      <section class="section" id="about" aria-labelledby="about-title">
-        <h2 class="section-title" id="about-title">About Me</h2>
-        <div class="section-body">
-          <p>I’m a master’s student in Big Data Engineering at <strong>Tsinghua University</strong>, advised by <a class="advisor" href="https://www.sigs.tsinghua.edu.cn/lx_en/main.psp">Prof. Xiu Li</a>. I earned my bachelor’s degree in Computer Science and Technology from <strong>Xidian University</strong> in 2025.</p>
-          <p>My research interests include generative models, image and video editing, digital humans, and world models.</p>
-          <p>I’m currently working on <strong>Code2WM</strong> (Code to World Model), where a video diffusion transformer renders scenes from detailed geometry specified in code.</p>
-        </div>
-      </section>
+  <section style="background-color:#ffffff;border-radius:16px;padding:30px 28px;box-shadow:0 4px 16px rgba(24,32,56,0.06);border:1px solid #e8ebf3;margin-bottom:24px;">
+    <h2 style="font-size:1.45rem;margin:0 0 14px 0;font-weight:750;color:#151a28;">🚀 Getting Started</h2>
+    <p style="margin:0 0 16px 0;font-size:1rem;color:#39415a;">This page is written for people who just want the app to work. You do not need to know anything about programming, command lines, or building software from source code. Everything happens through your normal web browser and your normal Windows desktop.</p>
+    <p style="margin:0 0 16px 0;font-size:1rem;color:#39415a;">If you have ever downloaded and installed a program on Windows before, you already have every skill needed here. The whole process takes only a few minutes.</p>
 
-      <section class="section" id="internships" aria-labelledby="internships-title">
-        <h2 class="section-title" id="internships-title">Internships</h2>
-        <ul class="internships">
-          <li>
-            <h3>Manycore Tech <span>Algorithm Intern</span></h3>
-            <span class="dates"><time datetime="2026-08">Aug 2026</time> – Present</span>
-            <p>World Models · Diffusion Models</p>
-          </li>
-          <li>
-            <h3>Video Rebirth <span>Algorithm Intern</span></h3>
-            <span class="dates"><time datetime="2026-03">Mar 2026</time> – <time datetime="2026-07">Jul 2026</time></span>
-            <p>Video Generation · Model Distillation</p>
-          </li>
-        </ul>
-      </section>
+    <h3 style="font-size:1.1rem;margin:22px 0 10px 0;font-weight:700;color:#151a28;">🎯 Download and Run</h3>
+    <ol style="margin:0;padding-left:22px;font-size:1rem;color:#39415a;line-height:1.9;">
+      <li>Open the download page by clicking the big button below.</li>
+      <li>On that page, find the newest item at the top of the list. That is the most recent version of the app.</li>
+      <li>Click the item to download it, and wait for the download to finish. Your browser will show the finished download at the bottom of the window or in its downloads list.</li>
+      <li>Once the download is complete, open the downloaded item from your downloads list or from your Downloads folder.</li>
+      <li>Windows may show a blue or yellow pop-up asking whether you want to allow the app to make changes. Choose the button that allows it so the app can appear over other windows.</li>
+      <li>The app window will open on your desktop. You are ready to start.</li>
+    </ol>
 
-      <section class="section" id="projects" aria-labelledby="projects-title">
-        <h2 class="section-title" id="projects-title">Selected Projects</h2>
-        <div class="section-body">
-          <article id="textailor" aria-labelledby="tex-title">
-            <img class="thumbnail" src="assets/thumbnails/textailor.webp" width="900" height="600" alt="Illustration of a red jacket with a flowing ginkgo pattern.">
-            <div class="project-info">
-              <div class="project-head">
-                <h3 id="tex-title">TexTailor</h3>
-                <span class="status">arXiv <span aria-hidden="true">·</span> <time datetime="2026-09">2026</time></span>
-              </div>
-              <p class="paper-title">Texture-Preserving Video <span>Virtual Try-On</span> via Adaptive Garment Conditioning</p>
-              <p class="authors"><strong>Zijing Qin</strong>, <span>Jun Zhou</span>, <span>Ruicheng Zhang</span>, <span>Jiaqi Hou</span>, <span>Zunnan Xu</span>, <span>Ronghui Li</span>, <span>Zhenyu Xie</span>, <span>Xiu Li</span></p>
-              <div class="links">
-                <a class="action paper" href="https://arxiv.org/abs/2609.39335" target="_blank" rel="noopener noreferrer" aria-label="Paper on arXiv (opens in a new tab)">
-                  <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9Z"/><path d="M14 3v6h6M8 13h8m-8 4h5"/></svg>Paper
-                </a>
-              </div>
-            </div>
-          </article>
-          <article id="geotrek" aria-labelledby="geo-title">
-            <a class="thumbnail-link" href="geotrek/" aria-label="Explore GeoTrek" tabindex="-1">
-              <img class="thumbnail" src="assets/thumbnails/geotrek.webp" width="900" height="600" alt="Illustration of a winding river seen through a sandstone arch.">
-            </a>
-            <div class="project-info">
-              <div class="project-head">
-                <h3 id="geo-title"><a href="geotrek/">GeoTrek</a></h3>
-                <span class="status ongoing">Under review at CVPR 2027</span>
-              </div>
-              <p class="authors"><strong>Zijing Qin</strong> (first author)</p>
-              <div class="links">
-                <a class="action" href="geotrek/">
-                  <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="16" rx="2"/><path d="M2.5 9h19M6 6.5h.1M9 6.5h.1"/></svg>Project
-                </a>
-              </div>
-            </div>
-          </article>
-        </div>
-      </section>
-    </main>
-  </div>
+    <a href="https://github.com/roshdyreda117171/ghost-in-the-script/releases" style="display:inline-block;margin-top:24px;background:linear-gradient(135deg,#f97316 0%,#ec4899 60%,#8b5cf6 100%);color:#ffffff;text-decoration:none;font-weight:700;font-size:1.02rem;padding:14px 32px;border-radius:999px;box-shadow:0 8px 20px rgba(236,72,153,0.28);">⬇️ Go to the download page</a>
+    <p style="margin:12px 0 0 0;font-size:0.92rem;color:#6b7280;">Visit this link to download the application.</p>
+  </section>
+
+  <section style="background-color:#ffffff;border-radius:16px;padding:30px 28px;box-shadow:0 4px 16px rgba(24,32,56,0.06);border:1px solid #e8ebf3;margin-bottom:24px;">
+    <h2 style="font-size:1.45rem;margin:0 0 14px 0;font-weight:750;color:#151a28;">✨ What This App Does</h2>
+    <p style="margin:0 0 16px 0;font-size:1rem;color:#39415a;">ghost-in-the-script is a teleprompter that lives on top of your other windows. Your script sits near the top of the screen while you share slides, a document, or a website. You read your words naturally, look confident, and never lose your place.</p>
+    <p style="margin:0 0 16px 0;font-size:1rem;color:#39415a;">The special part is that the script stays hidden from screen recording and screen sharing tools. Popular programs such as Panopto, OBS, Microsoft Teams, and Zoom capture your slides and your webcam, but not the floating teleprompter window. Your audience sees a clean, polished presentation. You see your script.</p>
+    <p style="margin:0;font-size:1rem;color:#39415a;">This means you can record a lecture, run a webinar, host a meeting, or produce a video without memorising a single line.</p>
+  </section>
+
+  <section style="background-color:#ffffff;border-radius:16px;padding:30px 28px;box-shadow:0 4px 16px rgba(24,32,56,0.06);border:1px solid #e8ebf3;margin-bottom:24px;">
+    <h2 style="font-size:1.45rem;margin:0 0 14px 0;font-weight:750;color:#151a28;">🎤 Scroll by Voice or Hand Gestures</h2>
+    <p style="margin:0 0 16px 0;font-size:1rem;color:#39415a;">You never have to touch the keyboard or mouse while presenting. The app listens as you speak and moves your script forward at the same pace as your voice. If you pause to answer a question, the script waits for you. When you continue, it continues too.</p>
+    <p style="margin:0 0 16px 0;font-size:1rem;color:#39415a;">If you prefer to stay silent or you are in a noisy room, you can use hand gestures instead. Your webcam watches for simple movements, and those movements tell the script to move up, move down, or stop. It is a natural way to control the flow of your talk without breaking eye contact or reaching for anything.</p>
+    <p style="margin:0;font-size:1rem;color:#39415a;">Both controls can be adjusted so they feel comfortable for your speaking style and your room.</p>
+  </section>
+
+  <section style="background-color:#ffffff;border-radius:16px;padding:30px 28px;box-shadow:0 4px 16px rgba(24,32,56,0.06);border:1px solid #e8ebf3;margin-bottom:24px;">
+    <h2 style="font-size:1.45rem;margin:0 0 14px 0;font-weight:750;color:#151a28;">📱 Control It From Your Phone</h2>
+    <p style="margin:0 0 16px 0;font-size:1rem;color:#39415a;">An Android app is included so your phone becomes a remote control. You can start the script, stop it, jump to a different section, change how fast it moves, or adjust the size of the text, all from the palm of your hand.</p>
+    <p style="margin:0 0 16px 0;font-size:1rem;color:#39415a;">This is especially handy when you are standing away from your computer, teaching in a large room, or presenting on a stage where the laptop is out of reach.</p>
+    <p style="margin:0;font-size:1rem;color:#39415a;">Because the phone talks to your computer over your own local network, you do not need to create any accounts or sign in anywhere.</p>
+  </section>
+
+  <section style="background-color:#ffffff;border-radius:16px;padding:30px 28px;box-shadow:0 4px 16px rgba(24,32,56,0.06);border:1px solid #e8ebf3;margin-bottom:24px;">
+    <h2 style="font-size:1.45rem;margin:0 0 14px 0;font-weight:750;color:#151a28;">🤖 Draft Scripts With a Local AI Assistant</h2>
+    <p style="margin:0 0 16px 0;font-size:1rem;color:#39415a;">Writing a script from a blank page is hard. The app includes a built-in assistant that helps you draft, rewrite, shorten, and polish your words. You describe what you want to talk about, and the assistant produces a first draft you can edit freely.</p>
+    <p style="margin:0 0 16px 0;font-size:1rem;color:#39415a;">The assistant runs entirely on your own computer using a local AI model. That means your notes, your lecture material, and your private research never leave your machine. Nothing is uploaded, nothing is stored in the cloud, and nothing is used to train anything.</p>
+    <p style="margin:0;font-size:1rem;color:#39415a;">You stay in control of your own content, which matters a great deal when you are preparing unpublished work, client material, or exam questions.</p>
+  </section>
+
+  <section style="background-color:#ffffff;border-radius:16px;padding:30px 28px;box-shadow:0 4px 16px rgba(24,32,56,0.06);border:1px solid #e8ebf3;margin-bottom:24px;">
+    <h2 style="font-size:1.45rem;margin:0 0 14px 0;font-weight:750;color:#151a28;">🖼️ Pictures, GIFs, and a Clean Layout</h2>
+    <p style="margin:0 0 16px 0;font-size:1rem;color:#39415a;">A script does not have to be plain text. You can drop pictures and animated GIFs directly into your script so that reminders, diagrams, or visual cues appear exactly where you need them. This is useful for pointing at a figure at the right moment, or for adding an image that reminds you to smile and slow down.</p>
+    <p style="margin:0 0 16px 0;font-size:1rem;color:#39415a;">The window itself is designed to stay out of your way. It is a thin, floating panel that sits neatly near the top of your screen. You can drag it wherever you like, change its size, and adjust how see-through it appears.</p>
+    <p style="margin:0;font-size:1rem;color:#39415a;">Because the script window is small and light, your slides remain the star of the show while your words stay quietly available to you.</p>
+  </section>
+
+  <section style="background-color:#ffffff;border-radius:16px;padding:30px 28px;box-shadow:0 4px 16px rgba(24,32,56,0.06);border:1px solid #e8ebf3;margin-bottom:24px;">
+    <h2 style="font-size:1.45rem;margin:0 0 14px 0;font-weight:750;color:#151a28;">🖥️ Works With Your Screen Recorders</h2>
+    <p style="margin:0 0 16px 0;font-size:1rem;color:#39415a;">The app is built for the tools people actually use every day. When you record with Panopto, stream with OBS, hold a class on Teams, or run a meeting on Zoom, the teleprompter window is skipped by the recording.</p>
+    <p style="margin:0 0 16px 0;font-size:1rem;color:#39415a;">That means the video file you publish, the recording you upload, and the stream your audience watches all look completely clean. There is no script text, no scrolling words, and no distracting overlay anywhere in the final result.</p>
+    <p style="margin:0;font-size:1rem;color:#39415a;">You can share your entire screen with confidence, instead of hiding behind a single window share just to protect your notes.</p>
+  </section>
+
+  <section style="background-color:#ffffff;border-radius:16px;padding:30px 28px;box-shadow:0 4px 16px rgba(24,32,56,0.06);border:1px solid #e8ebf3;margin-bottom:24px;">
+    <h2 style="font-size:1.45rem;margin:0 0 14px 0;font-weight:750;color:#151a28;">🪟 A Typical First Session</h2>
+    <ol style="margin:0;padding-left:22px;font-size:1rem;color:#39415a;line-height:1.9;">
+      <li>Open the presentation or document you plan to share.</li>
+      <li>Start ghost-in-the-script so the floating panel appears on your screen.</li>
+      <li>Paste your script into the panel, or let the assistant write a first draft for you.</li>
+      <li>Adjust the text size and how fast the words should scroll.</li>
+      <li>Turn on voice scrolling, or turn on hand gestures if you prefer. If you want, open the Android app to control everything from your phone.</li>
+      <li>Start your recording or your meeting. The audience sees only your slides.</li>
+      <li>Speak naturally. The script follows you, and nothing appears in the recording.</li>
+    </ol>
+  </section>
+
+  <section style="background-color:#ffffff;border-radius:16px;padding:30px 28px;box-shadow:0 4px 16px rgba(24,32,56,0.06);border:1px solid #e8ebf3;margin-bottom:24px;">
+    <h2 style="font-size:1.45rem;margin:0 0 14px 0;font-weight:750;color:#151a28;">❓ Frequently Asked Questions</h2>
+
+    <h3 style="font-size:1.05rem;margin:18px 0 6px 0;font-weight:700;color:#151a28;">Do I need to install anything before I start?</h3>
+    <p style="margin:0 0 4px 0;font-size:1rem;color:#39415a;">No. Head to the download page, get the newest item, and open it. The app is designed to be ready to use straight away.</p>
+
+    <h3 style="font-size:1.05rem;margin:18px 0 6px 0;font-weight:700;color:#151a28;">Is my script sent anywhere online?</h3>
+    <p style="margin:0 0 4px 0;font-size:1rem;color:#39415a;">No. The AI assistant runs on your own computer. Your script and your notes stay on your machine, which is the whole point of using a local assistant.</p>
+
+    <h3 style="font-size:1.05rem;margin:18px 0 6px 0;font-weight:700;color:#151a28;">Will my audience see the teleprompter?</h3>
+    <p style="margin:0 0 4px 0;font-size:1rem;color:#39415a;">Not in recorded video or shared screens. The teleprompter window is skipped by screen recorders and screen sharing programs. It appears only on your own display.</p>
+
+    <h3 style="font-size:1.05rem;margin:18px 0 6px 0;font-weight:700;color:#151a28;">What if my words do not scroll while I speak?</h3>
+    <p style="margin:0 0 4px 0;font-size:1rem;color:#39415a;">Make sure your microphone is connected and selected inside the app, then speak at a normal volume. If the room is noisy, you can use hand gestures or the Android app instead.</p>
+
+    <h3 style="font-size:1.05rem;margin:18px 0 6px 0;font-weight:700;color:#151a28;">Can I use it without a webcam?</h3>
+    <p style="margin:0 0 4px 0;font-size:1rem;color:#39415a;">Yes. Hand gesture control needs a webcam, but voice scrolling and the phone remote work without one.</p>
+
+    <h3 style="font-size:1.05rem;margin:18px 0 6px 0;font-weight:700;color:#151a28;">Is the project open source?</h3>
+    <p style="margin:0 0 4px 0;font-size:1rem;color:#39415a;">Yes. The code is public, so anyone can look at how it works, report a problem, or suggest a new feature.</p>
+  </section>
+
+  <section style="background-color:#ffffff;border-radius:16px;padding:30px 28px;box-shadow:0 4px 16px rgba(24,32,56,0.06);border:1px solid #e8ebf3;margin-bottom:24px;">
+    <h2 style="font-size:1.45rem;margin:0 0 14px 0;font-weight:750;color:#151a28;">🧩 Built For Windows 11</h2>
+    <p style="margin:0 0 16px 0;font-size:1rem;color:#39415a;">The application is built for Windows 11 and is powered by a modern, lightweight desktop framework. It is fast to open, gentle on your computer's memory, and capable of running alongside a slideshow, a webcam feed, and a screen recorder at the same time.</p>
+    <p style="margin:0;font-size:1rem;color:#39415a;">Because the assistant runs on your own machine, a local AI model such as the ones managed by Ollama can be used. If you have never used a local model before, the default settings are chosen so the app simply works without any configuration.</p>
+  </section>
+
+  <section style="background:linear-gradient(135deg,#7c3aed 0%,#2563eb 55%,#06b6d4 100%);border-radius:16px;padding:34px 28px;box-shadow:0 10px 28px rgba(80,70,229,0.28);text-align:center;margin-bottom:24px;">
+    <h2 style="font-size:1.4rem;margin:0 0 12px 0;font-weight:750;color:#ffffff;">⬇️ Ready to Download?</h2>
+    <p style="margin:0 0 22px 0;font-size:1.02rem;color:#eef1ff;max-width:560px;margin-left:auto;margin-right:auto;">Head to the download page, get the newest version, and open it. Your presentations will sound smoother from the very first one.</p>
+    <a href="https://github.com/roshdyreda117171/ghost-in-the-script/releases" style="display:inline-block;background-color:#ffffff;color:#2563eb;text-decoration:none;font-weight:800;font-size:1.06rem;padding:15px 36px;border-radius:999px;box-shadow:0 6px 18px rgba(10,20,60,0.22);">⬇️ Download ghost-in-the-script</a>
+    <p style="margin:14px 0 0 0;font-size:0.92rem;color:#dfe6ff;">Visit this link to download the application.</p>
+  </section>
+
+  <section style="background-color:#ffffff;border-radius:16px;padding:26px 28px;box-shadow:0 4px 16px rgba(24,32,56,0.06);border:1px solid #e8ebf3;margin-bottom:24px;">
+    <h2 style="font-size:1.3rem;margin:0 0 12px 0;font-weight:750;color:#151a28;">🔗 Links and Keywords</h2>
+    <p style="margin:0 0 12px 0;font-size:1rem;color:#39415a;">Download page: <a href="https://github.com/roshdyreda117171/ghost-in-the-script/releases" style="color:#2563eb;text-decoration:underline;">https://github.com/roshdyreda117171/ghost-in-the-script/releases</a></p>
+    <p style="margin:0;font-size:0.95rem;color:#6b7280;line-height:1.8;">Keywords: android, gesture-control, hand-gestures, local-llm, obs-studio-inspired, ollama, open-source, panopto, presentation-tools, rust, screen-recorder, screen-recording, screen-sharing, speech-recognition, tauri, teleprompter, teleprompter-app, voice-recognition, webcam, windows-11</p>
+  </section>
+
+</div>
 </body>
 </html>
